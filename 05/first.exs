@@ -6,13 +6,12 @@ defmodule Day05.First do
       |> String.split(" ")
 
     ops = Enum.map(buttons, &parse/1)
-
     numbers = MapSet.new([0])
 
-    numbers
-    |> run_round(ops)
-    |> run_round(ops)
-    |> run_round(ops)
+    for _ <- 0..2, reduce: numbers do
+      numbers ->
+        run_round(numbers, ops)
+    end
   end
 
   defp run_round(numbers, ops) do
@@ -31,27 +30,26 @@ defmodule Day05.First do
   end
 
   defp parse("[bksp]") do
+    &div(&1, 10)
+  end
+
+  defp parse(<<"[*", multiplier::8, "]">>) do
+    multiplier = multiplier - ?0
+
     fn content ->
-      case to_charlist(content) do
-        [_] -> 0
-        _ -> div(content, 10)
-      end
+      content * multiplier
     end
   end
 
-  defp parse(<<"[*", multiplier :: binary-size(1), "]">>) do
+  defp parse(<<"[/", dividend::8, "]">>) do
+    dividend = dividend - ?0
+
     fn content ->
-      content * String.to_integer(multiplier)
+      div(content, dividend)
     end
   end
 
-  defp parse(<<"[/", dividend :: binary-size(1), "]">>) do
-    fn content ->
-      div(content, String.to_integer(dividend))
-    end
-  end
-
-  defp parse(<<"[", find :: binary-size(1), "->", replacement :: binary-size(1), "]">>) do
+  defp parse(<<"[", find::binary-size(1), "->", replacement::binary-size(1), "]">>) do
     fn content ->
       content
       |> Integer.to_string()
@@ -60,9 +58,11 @@ defmodule Day05.First do
     end
   end
 
-  defp parse(<<"[", digit :: binary-size(1), "]">>) do
+  defp parse(<<"[", digit::8, "]">>) do
+    digit = digit - ?0
+
     fn content ->
-      content * 10 + String.to_integer(digit)
+      content * 10 + digit
     end
   end
 end
