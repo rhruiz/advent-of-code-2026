@@ -10,9 +10,6 @@ defmodule Day04.First do
         min_instructions(barcode, n) != nil
       end)
     end)
-
-    # barcodes |> Enum.drop(2) |> hd() |>  min_instructions(4)
-
   end
 
   defp min_instructions(barcode, mask_size) do
