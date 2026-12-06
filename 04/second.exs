@@ -20,15 +20,12 @@ defmodule Day04.Second do
 
         if color != "?" do
           mod_index = Integer.mod(k, mask_size)
+          buff = Map.put_new(buff, mod_index, color)
 
-          if Map.has_key?(buff, mod_index) do
-            if buff[mod_index] != color do
-              {:halt, nil}
-            else
-              {:cont, buff}
-            end
+          if buff[mod_index] != color do
+            {:halt, nil}
           else
-            {:cont, Map.put(buff, mod_index, color)}
+            {:cont, buff}
           end
         else
           {:cont, buff}
